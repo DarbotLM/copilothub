@@ -370,7 +370,8 @@ function TileKPI({ t, kpi }: { t: any; kpi: (typeof KPI_BANK)[0] }) {
 }
 
 function TileBarChart({ t, templateId }: { t: any; templateId: string }) {
-  const data = templateId === "dispatch-pipeline" ? DISPATCH_DATA : SCORING_DATA;
+  const data: Array<Record<string, string | number>> =
+    templateId === "dispatch-pipeline" ? DISPATCH_DATA : SCORING_DATA;
   const dataKey = templateId === "dispatch-pipeline" ? "dispatches" : "score";
   const xKey = templateId === "dispatch-pipeline" ? "phase" : "dim";
   return (

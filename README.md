@@ -63,14 +63,14 @@ Brand assets, palette, and integration points are documented in [`docs/assets-in
 
 ### Prerequisites
 
-- Node.js 22+
-- Rust 1.93+
-- Tauri CLI 2.x
+- Node.js 22.12+ (Node.js 24 recommended)
+- Rust 1.90+ stable
+- Tauri CLI 2.12.x (installed from the pinned project dependency)
 
 ### Install dependencies
 
 ```bash
-npm install
+npm ci
 ```
 
 ### Run in development
@@ -177,9 +177,9 @@ E:\copilothub\
 
 | Layer | Technology | Rationale |
 |---|---|---|
-| Native shell | Tauri 2.x + Rust | Minimal footprint desktop runtime with secure IPC and native packaging |
+| Native shell | Tauri 2.12 + Rust 1.90+ | Minimal footprint desktop runtime with secure IPC and native packaging |
 | Rendering engine | WebView2 | Enterprise-standard Windows web runtime integration |
-| Frontend UI | React 19 + TypeScript + Vite | Fast iteration, type safety, and modular component architecture |
+| Frontend UI | React 19.3 + TypeScript 7 + Vite 7 | Fast iteration, type safety, and modular component architecture |
 | State management | Zustand + immer | Lightweight predictable app/chat/tab state transitions |
 | Styling | Tailwind CSS 4 + CSS tokens | Consistent theming and rapid UI composition |
 | Terminal | xterm.js + PowerShell | In-app shell workflows for ops and developer automation |

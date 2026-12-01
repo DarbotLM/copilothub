@@ -47,12 +47,12 @@ from 1.00 to 10.00.
 | Layer        | Technology                                   |
 |--------------|----------------------------------------------|
 | Shell        | Tauri 2.x (Rust backend, webview frontend)   |
-| Frontend     | React 19, TypeScript 5.8, Vite 7             |
+| Frontend     | React 19.3, TypeScript 7, Vite 7             |
 | Styling      | Tailwind CSS 4, Microsoft Fluent 2 tokens    |
 | State        | Zustand 5 + immer middleware                 |
 | Terminal     | xterm.js                                     |
 | Protocol     | MCP over HTTP/SSE                            |
-| Tests        | Vitest + @testing-library/react              |
+| Tests        | Vitest 5 + @testing-library/react            |
 | Build        | tsc --noEmit + vite build                    |
 
 **Fluent 2 Design System Reference:** https://fluent2.microsoft.design/

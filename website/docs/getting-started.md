@@ -11,9 +11,9 @@ CopilotHub is a Tauri desktop application. Building it locally requires Node.js,
 
 | Tool | Minimum version |
 | --- | --- |
-| Node.js | 22 |
-| Rust | 1.93 (stable toolchain) |
-| Tauri CLI | 2.x (installed via `@tauri-apps/cli`) |
+| Node.js | 22.12 (24 recommended) |
+| Rust | 1.90 stable |
+| Tauri CLI | 2.12.x (installed via `@tauri-apps/cli`) |
 | Windows build tools | Visual Studio Build Tools 2022 + Windows SDK |
 
 On Windows, WebView2 must be available — it ships with Windows 10/11 by default.
@@ -28,7 +28,7 @@ cd copilothub
 ## Install dependencies
 
 ```powershell
-npm install
+npm ci
 ```
 
 This installs the React frontend toolchain and the Tauri CLI. Rust dependencies are fetched the first time you build the backend.
@@ -54,14 +54,13 @@ This starts the Vite dev server on `http://localhost:1420` without the Tauri she
 ## Run tests
 
 ```powershell
-npm test -- --run
+npm test
 ```
 
 Vitest runs the full TypeScript test suite. The Rust side has unit tests in `src-tauri/src/process.rs`; run them with:
 
 ```powershell
-cd src-tauri
-cargo test
+cargo test --manifest-path src-tauri\Cargo.toml
 ```
 
 ## Next steps

@@ -61,3 +61,10 @@ cargo check
 ```
 
 Use `npm audit fix` for non-breaking fixes. Re-run the full test suite after any dependency change.
+
+For a full dependency refresh, update JavaScript packages with `npm outdated`,
+refresh Rust crates with `cargo update --manifest-path src-tauri\Cargo.toml`,
+and keep Tauri's JavaScript packages on the same 2.x minor release as the
+Rust core and plugins. Validate the result with `npm test`, `npm run build`,
+`cargo test --manifest-path src-tauri\Cargo.toml --locked`, and a development
+launch before committing the updated lockfiles.
