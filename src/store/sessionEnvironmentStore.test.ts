@@ -30,6 +30,7 @@ describe('sessionEnvironmentStore', () => {
   beforeEach(() => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date('2025-01-01T00:00:00.000Z'));
+    vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue('Mozilla/5.0 (Windows NT 10.0; Win64; x64)');
     useAppStore.setState({
       terminalShell: 'powershell',
       sandboxMode: 'workspace-write',

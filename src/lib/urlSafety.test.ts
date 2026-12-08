@@ -57,6 +57,7 @@ describe('urlSafety', () => {
     it('preserves relative links on the native app origin', () => {
       expect(getSafeMarkdownHref('/docs', undefined, 'tauri://localhost')).toBe('/docs');
       expect(getSafeMarkdownHref('#section', undefined, 'tauri://localhost')).toBe('#section');
+      expect(getSafeMarkdownHref('folder name:part', undefined, 'tauri://localhost')).toBe('folder name:part');
     });
   });
 });
