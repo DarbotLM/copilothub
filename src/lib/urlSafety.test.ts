@@ -41,5 +41,23 @@ describe('urlSafety', () => {
       expect(getSafeMarkdownHref('javascript:alert(1)')).toBeNull();
       expect(getSafeMarkdownHref('data:text/html;base64,PHNjcmlwdA==')).toBeNull();
     });
+
+    it.each([
+      'java\tscript:alert(1)',
+      'java\nscript:alert(1)',
+      'java\rscript:alert(1)',
+      '\u0000javascript:alert(1)',
+      '\u001fjavascript:alert(1)',
+      'da\tta:text/html,unsafe',
+      'vb\tscript:msgbox(1)',
+    ])('blocks browser-normalized unsafe protocols: %j', (href) => {
+      expect(getSafeMarkdownHref(href)).toBeNull();
+    });
+
+    it('preserves relative links on the native app origin', () => {
+      expect(getSafeMarkdownHref('/docs', undefined, 'tauri://localhost')).toBe('/docs');
+      expect(getSafeMarkdownHref('#section', undefined, 'tauri://localhost')).toBe('#section');
+      expect(getSafeMarkdownHref('folder name:part', undefined, 'tauri://localhost')).toBe('folder name:part');
+    });
   });
 });

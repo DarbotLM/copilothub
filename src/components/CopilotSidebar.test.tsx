@@ -242,8 +242,8 @@ describe('CopilotSidebar Graph widgets', () => {
   it('loads and renders Graph profile, calendar, files, and mail summaries', async () => {
     useAppStore.setState({ isAuthenticated: true });
 
-    const laterToday = new Date();
-    laterToday.setHours(laterToday.getHours() + 1);
+    const today = new Date();
+    today.setHours(12, 0, 0, 0);
 
     graphClientMock.getMe.mockResolvedValue({
       id: 'user-1',
@@ -257,7 +257,7 @@ describe('CopilotSidebar Graph widgets', () => {
         {
           id: 'event-1',
           subject: 'Quarterly business review',
-          start: { dateTime: laterToday.toISOString() },
+          start: { dateTime: today.toISOString() },
           location: { displayName: 'Teams' },
         },
       ],
