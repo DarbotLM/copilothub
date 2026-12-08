@@ -31,6 +31,24 @@
     "@types/react": "^19.0.0",
     "typescript": "~6.0.2"
   },
+  "overrides": {
+    "@docusaurus/core": {
+      "tinypool": "^2.2.0"
+    },
+    "copy-webpack-plugin": {
+      "serialize-javascript": "^7.1.5"
+    },
+    "css-minimizer-webpack-plugin": {
+      "serialize-javascript": "^7.1.5"
+    },
+    "sockjs": {
+      "uuid": "^11.1.1",
+      "websocket-driver": "^0.8.3"
+    },
+    "faye-websocket": {
+      "websocket-driver": "^0.8.3"
+    }
+  },
   "browserslist": {
     "production": [
       ">0.5%",

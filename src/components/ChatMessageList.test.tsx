@@ -71,4 +71,13 @@ describe('ChatMessageList', () => {
     ).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'bad' })).not.toBeInTheDocument();
   });
+
+  it('does not render a link with a control-character-obfuscated scheme', () => {
+    seedMessage('Do not open [bad](java\tscript:alert(1)).');
+
+    render(<ChatMessageList />);
+
+    expect(screen.queryByRole('link', { name: 'bad' })).not.toBeInTheDocument();
+    expect(screen.getByText('Do not open bad).')).toBeInTheDocument();
+  });
 });

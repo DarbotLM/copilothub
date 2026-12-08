@@ -42,7 +42,8 @@ export function getSafeMarkdownHref(
 
   try {
     const parsed = new URL(trimmed, baseUrl);
-    const hasExplicitProtocol = URL_SCHEME_REGEX.test(trimmed);
+    // URL parsing strips ASCII controls; check the scheme in the same form.
+    const hasExplicitProtocol = URL_SCHEME_REGEX.test(trimmed.replace(/[\u0000-\u0020]/g, ''));
     if (hasExplicitProtocol && !allowedProtocols.has(parsed.protocol)) {
       return null;
     }
