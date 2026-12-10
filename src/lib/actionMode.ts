@@ -255,15 +255,34 @@ function parseFreeformMention(
 }
 
 function parseMentionCommand(trimmedInput: string): ActionCommand | null {
-  const mentionMatch = trimmedInput.match(
-    /^@(browser|terminal|vscode|runbook|workiq|dataverse|agent365|graph|power)\b[:\s]+(.+)$/i,
-  );
-  if (!mentionMatch) {
-    return null;
-  }
+  const allowedTargets = [
+    'browser',
+    'terminal',
+    'vscode',
+    'runbook',
+    'workiq',
+    'dataverse',
+    'agent365',
+    'graph',
+    'power',
+  ];
+  const lowerInput = trimmedInput.toLowerCase();
+  const target = allowedTargets.find((candidate) => {
+    const prefix = `@${candidate}`;
+    if (!lowerInput.startsWith(prefix)) return false;
+    const separator = trimmedInput[prefix.length];
+    return separator === ':' || separator === ' ' || separator === '\t';
+  });
+  if (!target) return null;
 
-  const target = mentionMatch[1].toLowerCase();
-  const commandText = mentionMatch[2].trim();
+  let commandStart = target.length + 1;
+  while (commandStart < trimmedInput.length) {
+    const character = trimmedInput[commandStart];
+    if (character !== ':' && character !== ' ' && character !== '\t') break;
+    commandStart += 1;
+  }
+  const commandText = trimmedInput.slice(commandStart).trim();
+  if (!commandText) return null;
 
   if (target === 'browser') {
     return parseBrowserCommand(commandText, trimmedInput);

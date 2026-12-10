@@ -61,11 +61,27 @@ function parseWorkIqOutput(raw: string): WorkIqResponse {
 }
 
 function detectSourceType(url: string): WorkIqSource['type'] {
-  if (url.includes('teams.microsoft.com')) return 'teams';
-  if (url.includes('outlook.office') || url.includes('mail.office365')) return 'email';
-  if (url.includes('sharepoint.com') || url.includes('1drv.ms') || url.includes('onedrive')) return 'file';
-  if (url.includes('calendar')) return 'calendar';
-  return 'unknown';
+  try {
+    const hostname = new URL(url).hostname.toLowerCase();
+    const isHost = (expected: string) =>
+      hostname === expected || hostname.endsWith(`.${expected}`);
+
+    if (isHost('teams.microsoft.com')) return 'teams';
+    if (
+      isHost('outlook.office.com') ||
+      isHost('outlook.office365.com') ||
+      isHost('mail.office365.com')
+    ) return 'email';
+    if (
+      isHost('sharepoint.com') ||
+      isHost('1drv.ms') ||
+      isHost('onedrive.live.com')
+    ) return 'file';
+    if (hostname.includes('.calendar.') || hostname.startsWith('calendar.')) return 'calendar';
+    return 'unknown';
+  } catch {
+    return 'unknown';
+  }
 }
 
 class WorkIqClient {

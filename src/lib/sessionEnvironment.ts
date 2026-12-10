@@ -101,11 +101,17 @@ function uniqueStrings(values: readonly string[]): string[] {
 }
 
 export function getPathBaseName(path: string): string {
-  const trimmed = path.trim().replace(/[\\/]+$/, '');
+  let end = path.length;
+  while (end > 0) {
+    const last = path[end - 1];
+    if (last !== '/' && last !== '\\') break;
+    end -= 1;
+  }
+  const trimmed = path.slice(0, end).trim();
   if (!trimmed) return '';
 
-  const segments = trimmed.split(/[\\/]/);
-  return segments[segments.length - 1] ?? '';
+  const slash = Math.max(trimmed.lastIndexOf('/'), trimmed.lastIndexOf('\\'));
+  return trimmed.slice(slash + 1);
 }
 
 export function resolveDefaultProjectPath(): string {
